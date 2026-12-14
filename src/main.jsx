@@ -1,10 +1,21 @@
-import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
+/* ------------------------- Styles ------------------------------- */
 import './index.css'
-import App from './App.jsx'
+/* ------------------------ Components ---------------------------- */
+import { StrictMode } from 'react'
+import { RouterProvider } from 'react-router'
+/* ------------------------ Functions ----------------------------- */
+import { createRoot } from 'react-dom/client'
+import { createBrowserRouter } from 'react-router'
+/* -------------------------- Routes ------------------------------ */
+import routes from './routes/routes.jsx'
 
-createRoot(document.getElementById('root')).render(
+const root = document.getElementById('root')
+
+// Create router
+const router = createBrowserRouter(routes)
+
+createRoot(root).render(
   <StrictMode>
-    <App />
+    <RouterProvider router={router} />
   </StrictMode>,
 )
