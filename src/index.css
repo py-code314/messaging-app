@@ -1,0 +1,194 @@
+/* =========================================================
+                       JOSH COMEAU'S RESET 
+          ========================================================= */
+
+/* Use a more-intuitive box-sizing model */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Remove default margin */
+* {
+  margin: 0;
+  padding: 0;
+}
+
+/* Typographic tweaks */
+body {
+  min-height: 100svh;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Improve media defaults */
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+/* Remove built-in form typography styles */
+input,
+button,
+textarea,
+select {
+  font: inherit;
+}
+
+/* Avoid text overflows */
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  overflow-wrap: break-word;
+}
+
+/* Create a root stacking context */
+#root,
+#__next {
+  isolation: isolate;
+}
+
+/* Remove markers from lists */
+ul {
+  list-style-type: none;
+}
+
+/* Remove underlines from links */
+a {
+  text-decoration: none;
+  color: var(--clr-black, black);
+}
+
+/* =========================================================
+                               END OF RESET 
+          ========================================================= */
+
+/* Custom fonts */
+
+/*------------------------ CSS variables ---------------------------*/
+
+:root {
+  /* Core units
+  ============== */
+  --base-unit: 0.25rem;
+  --base-half-unit: calc(var(--base-unit) / 2);
+
+  /* Typography
+  ============== */
+  /* Fonts */
+
+  /* Font sizes */
+  --font-base-unit: var(--base-unit);
+
+  --fs-8: calc(var(--font-base-unit) * 2);
+  --fs-10: calc(var(--font-base-unit) * 2.5);
+  --fs-12: calc(var(--font-base-unit) * 3);
+  --fs-14: calc(var(--font-base-unit) * 3.5);
+  --fs-16: calc(var(--font-base-unit) * 4);
+  --fs-18: calc(var(--font-base-unit) * 4.5);
+  --fs-20: calc(var(--font-base-unit) * 5);
+  --fs-22: calc(var(--font-base-unit) * 5.5);
+  --fs-24: calc(var(--font-base-unit) * 6);
+  --fs-26: calc(var(--font-base-unit) * 6.5);
+  --fs-28: calc(var(--font-base-unit) * 7);
+  --fs-30: calc(var(--font-base-unit) * 7.5);
+  --fs-32: calc(var(--font-base-unit) * 8);
+  --fs-40: calc(var(--font-base-unit) * 10);
+  --fs-48: calc(var(--font-base-unit) * 12);
+  --fs-64: calc(var(--space-base-unit) * 16);
+
+  /* Space
+  ========= */
+  --space-base-unit: var(--base-unit);
+
+  --space-4: var(--space-base-unit);
+  --space-6: calc(var(--space-base-unit) * 1.5);
+  --space-8: calc(var(--space-base-unit) * 2);
+  --space-10: calc(var(--space-base-unit) * 2.5);
+  --space-12: calc(var(--space-base-unit) * 3);
+  --space-14: calc(var(--space-base-unit) * 3.5);
+  --space-16: calc(var(--space-base-unit) * 4);
+  --space-18: calc(var(--space-base-unit) * 4.5);
+  --space-20: calc(var(--space-base-unit) * 5);
+  --space-24: calc(var(--space-base-unit) * 6);
+  --space-28: calc(var(--space-base-unit) * 7);
+  --space-32: calc(var(--space-base-unit) * 8);
+  --space-36: calc(var(--space-base-unit) * 9);
+  --space-40: calc(var(--space-base-unit) * 10);
+  --space-44: calc(var(--space-base-unit) * 11);
+  --space-48: calc(var(--space-base-unit) * 12);
+  --space-52: calc(var(--space-base-unit) * 13);
+  --space-56: calc(var(--space-base-unit) * 14);
+  --space-60: calc(var(--space-base-unit) * 15);
+  --space-64: calc(var(--space-base-unit) * 16);
+  --space-68: calc(var(--space-base-unit) * 17);
+  --space-72: calc(var(--space-base-unit) * 18);
+  --space-76: calc(var(--space-base-unit) * 19);
+  --space-80: calc(var(--space-base-unit) * 20);
+  --space-100: calc(var(--space-base-unit) * 25);
+  --space-120: calc(var(--space-base-unit) * 30);
+  --space-140: calc(var(--space-base-unit) * 35);
+  --space-160: calc(var(--space-base-unit) * 40);
+  --space-180: calc(var(--space-base-unit) * 45);
+  --space-200: calc(var(--space-base-unit) * 50);
+  --space-240: calc(var(--space-base-unit) * 60);
+  --space-280: calc(var(--space-base-unit) * 70);
+  --space-320: calc(var(--space-base-unit) * 80);
+  --space-360: calc(var(--space-base-unit) * 90);
+  --space-400: calc(var(--space-base-unit) * 100);
+  --space-500: calc(var(--space-base-unit) * 125);
+  --space-600: calc(var(--space-base-unit) * 150);
+  --space-700: calc(var(--space-base-unit) * 175);
+  --space-800: calc(var(--space-base-unit) * 200);
+  --space-1000: calc(var(--space-base-unit) * 250);
+  --space-1200: calc(var(--space-base-unit) * 300);
+
+  /* color
+  ========= */
+  --clr-gray-1: #f9f9f9;
+  --clr-gray-2: #eeeeee;
+  --clr-gray-3: #d5d5d5;
+  --clr-gray-7: #6f6f6f;
+  --clr-gray-8: #444;
+  --clr-white: #fff;
+  --clr-black: #000;
+
+  /* Border
+  ========== */
+  /* Border radius */
+  --radius-base-unit: 5px;
+
+  --radius-5: calc(var(--radius-base-unit) * 1);
+  --radius-10: calc(var(--radius-base-unit) * 2);
+  --radius-15: calc(var(--radius-base-unit) * 3);
+  --radius-20: calc(var(--radius-base-unit) * 4);
+  --radius-25: calc(var(--radius-base-unit) * 5);
+  --radius-round: 50%;
+
+  /* Box shadow */
+  --shadow-1: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;
+  --shadow-2:
+    rgba(50, 50, 93, 0.25) 0px 2px 5px -1px, rgba(0, 0, 0, 0.3) 0px 1px 3px -1px;
+  --shadow-3:
+    rgba(50, 50, 93, 0.25) 0px 13px 27px -5px,
+    rgba(0, 0, 0, 0.3) 0px 8px 16px -8px;
+  --shadow-4:
+    rgba(0, 0, 0, 0.3) 0px 19px 38px, rgba(0, 0, 0, 0.22) 0px 15px 12px;
+  --shadow-5: rgb(38, 57, 77) 0px 20px 30px -10px;
+  --shadow-6: rgba(0, 0, 0, 0.4) 0px 30px 90px;
+  --shadow-7: rgba(99, 99, 99, 0.2) 0px 2px 8px 0px;
+}
+
+/* Page styles  */
+#root {
+  min-height: 100svh;
+}
