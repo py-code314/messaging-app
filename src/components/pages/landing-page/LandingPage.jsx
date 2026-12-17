@@ -9,6 +9,7 @@ import styles from './LandingPage.module.css'
 const LandingPage = () => {
   return (
     <>
+      {/* <title>Verbo</title> */}
       <div className={styles.landingPage}>
         <div>Landing page</div>
         {/* <Header /> */}
