@@ -11,7 +11,7 @@ const LandingPage = () => {
     <>
       {/* <title>Verbo</title> */}
       <div className={styles.landingPage}>
-        <div>Landing page</div>
+        {/* <div>Landing page</div> */}
         {/* <Header /> */}
         <main className={styles.main}>
           {/* <Hero /> */}

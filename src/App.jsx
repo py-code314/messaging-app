@@ -5,15 +5,15 @@
 
 /* ------------------------- Components --------------------------- */
 import { Outlet } from 'react-router'
-// import Header from './components/layouts/header/Header'
+import Header from './components/layouts/header/Header'
 // import Footer from './components/layouts/footer/Footer'
 
 function App() {
   return (
     <>
       <div >
-        {/* <Header /> */}
-        <h1>Messaging App</h1>
+        <Header />
+        {/* <h1>Messaging App</h1> */}
 
         <Outlet />
 
