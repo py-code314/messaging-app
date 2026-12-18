@@ -3,7 +3,7 @@ import styles from './Header.module.css'
 /* -------------------------- Icons ------------------------------ */
 import logo from '../../../assets/icons/logo.svg'
 /* ------------------------- Components --------------------------- */
-// import Navbar from '../navbar/Navbar'
+import Navbar from '../navbar/Navbar'
 
 const Header = () => {
   return (
@@ -13,12 +13,10 @@ const Header = () => {
         <img className={styles.logo} src={logo} alt="" width={50} height={50} />
 
         {/* Title */}
-        <h1 className={styles.title}>
-         Verbo
-        </h1>
+        <h1 className={styles.title}>Verbo</h1>
       </div>
 
-      {/* <Navbar /> */}
+      <Navbar />
     </header>
   )
 }
