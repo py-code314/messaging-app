@@ -1,0 +1,12 @@
+/* Default button styles */
+.btn {
+  background-color: transparent;
+  border: transparent;
+  cursor: pointer;
+  font-family: var(--ff-primary);
+}
+
+.btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
