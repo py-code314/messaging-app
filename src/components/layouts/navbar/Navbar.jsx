@@ -2,13 +2,31 @@
 import styles from './Navbar.module.css'
 /* -------------------------- Icons ------------------------------ */
 import rightArrowIcon from '../../../assets/icons/icon-right-arrow.svg'
+import menuIcon from '../../../assets/icons/icon-menu.svg'
 /* ------------------------ Components ---------------------------- */
 import { Link } from 'react-router'
+import Button from '../../core/button/Button'
 
 const Navbar = () => {
   return (
     <>
       <div className={styles.navbarContainer}>
+        <Button
+          className="menuToggleBtn"
+          // onClick={handleClick}
+          // onKeyDown={handleKeyDown}
+          ariaLabel="Main navigation menu"
+          // ariaExpanded={isMenuOpen}
+        >
+          <img
+            className={styles.menuIcon}
+            src={menuIcon}
+            alt=""
+            width={25}
+            height={25}
+            aria-hidden="true"
+          />
+        </Button>
         <nav className={styles.navbar}>
           {/* Nav links */}
           <ul className={styles.navList}>
