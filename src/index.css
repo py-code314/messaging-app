@@ -74,6 +74,69 @@ a {
 
 /* Custom fonts */
 
+/* --------- Yellowtail ------------ */
+@font-face {
+  font-family: 'Yellowtail';
+  src:
+    url('./assets/fonts/yellowtail/Yellowtail-Regular.woff2') format('woff2'),
+    url('./assets/fonts/yellowtail/Yellowtail-Regular.woff') format('woff');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/*-------------------------- Open Sans ----------------------------*/
+
+@font-face {
+  font-family: 'Open Sans';
+  src:
+    url('./assets/fonts/open-sans/OpenSans-ExtraBold.woff2') format('woff2'),
+    url('./assets/fonts/open-sans/OpenSans-ExtraBold.woff') format('woff');
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Open Sans';
+  src:
+    url('./assets/fonts/open-sans/OpenSans-Bold.woff2') format('woff2'),
+    url('./assets/fonts/open-sans/OpenSans-Bold.woff') format('woff');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Open Sans';
+  src:
+    url('./assets/fonts/open-sans/OpenSans-SemiBold.woff2') format('woff2'),
+    url('./assets/fonts/open-sans/OpenSans-SemiBold.woff') format('woff');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Open Sans';
+  src:
+    url('./assets/fonts/open-sans/OpenSans.woff2') format('woff2'),
+    url('./assets/fonts/open-sans/OpenSans.woff') format('woff');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Open Sans';
+  src:
+    url('./assets/fonts/open-sans/OpenSans-Italic.woff2') format('woff2'),
+    url('./assets/fonts/open-sans/OpenSans-Italic.woff') format('woff');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
 /*------------------------ CSS variables ---------------------------*/
 
 :root {
@@ -85,6 +148,8 @@ a {
   /* Typography
   ============== */
   /* Fonts */
+  --ff-primary: 'Open Sans', sans-serif;
+  --ff-title: 'Yellowtail', cursive;
 
   /* Font sizes */
   --font-base-unit: var(--base-unit);
@@ -161,6 +226,7 @@ a {
   --clr-gray-8: #444;
   --clr-white: #fff;
   --clr-black: #000;
+  --clr-accent-1: #6d60e4;
 
   /* Border
   ========== */
@@ -191,4 +257,9 @@ a {
 /* Page styles  */
 #root {
   min-height: 100svh;
+  font-family: var(--ff-primary);
+  font-size: 18px;
+
+  display: flex;
+  flex-direction: column;
 }

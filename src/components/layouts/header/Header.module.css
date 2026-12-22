@@ -1,0 +1,42 @@
+.header {
+  max-width: var(--space-1200, 75rem);
+  margin: auto;
+  display: flex;
+  align-items: center;
+
+  padding: clamp(
+    var(--space-16, 1rem),
+    0.714rem + 1.429vw,
+    var(--space-32, 2rem)
+  );
+}
+
+.titleContainer {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: var(--space-8, 0.5rem);
+}
+
+.logo {
+  width: clamp(
+    var(--space-50, 3.125rem),
+    2.946rem + 0.893vw,
+    var(--space-60, 3.75rem)
+  );
+  height: clamp(
+    var(--space-50, 3.125rem),
+    2.946rem + 0.893vw,
+    var(--space-60, 3.75rem)
+  );
+}
+
+.title {
+  font-family: var(--ff-title);
+  font-size: clamp(
+    var(--fs-32, 2rem),
+    1.795rem + 1.026vw,
+    var(--fs-40, 2.5rem)
+  );
+  font-weight: 800;
+}

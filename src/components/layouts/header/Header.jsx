@@ -10,7 +10,7 @@ const Header = () => {
     <header className={styles.header}>
       <div className={styles.titleContainer}>
         {/* Logo  */}
-        <img className={styles.logo} src={logo} alt="" width={50} height={50} />
+        <img className={styles.logo} src={logo} alt="" width={60} height={60} />
 
         {/* Title */}
         <h1 className={styles.title}>Verbo</h1>

@@ -1,0 +1,58 @@
+.navbarContainer {
+  flex: 2;
+}
+
+.navbar {
+  display: flex;
+  align-items: center;
+}
+
+.navList {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: var(--space-48, 3rem);
+}
+
+.link,
+.placeholderLink {
+  font-size: clamp(
+    var(--fs-14, 0.875rem),
+    0.824rem + 0.256vw,
+    var(--fs-16, 1rem)
+  );
+  font-weight: 600;
+}
+
+.navLink {
+  margin-left: auto;
+}
+
+.link {
+  display: flex;
+  align-items: center;
+
+  padding: var(--space-8, 0.5rem) var(--space-18, 1.125rem);
+  box-shadow: inset 0 0 0 0 var(--clr-accent-1);
+  border-radius: var(--radius-20, 1.25rem);
+
+  /* Animation  */
+  transition: color .5s ease-in-out, box-shadow .5s ease-in-out;
+}
+
+.link:hover {
+  color: var(--clr-white, white);
+  box-shadow: inset 200px 0 0 0 var(--clr-accent-1);
+}
+
+.rightArrow {
+  transition: all .5s ease-in-out;
+}
+
+/* Change icon color to white  */
+.link:hover .rightArrow {
+  font-weight: 700;
+  -webkit-filter: invert(100%);
+  filter: brightness(0) saturate(100%) invert(100%) sepia(64%) saturate(2%)
+    hue-rotate(306deg) brightness(105%) contrast(101%);
+}
