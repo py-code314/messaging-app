@@ -59,6 +59,8 @@
     hue-rotate(306deg) brightness(105%) contrast(101%);
 }
 
+/* TODO: Change outline color for login link and menu button */
+
 .menuIcon {
   width: clamp(
     var(--space-20, 1.25rem),
@@ -73,9 +75,17 @@
 }
 
 /* Mobile styles */
-@media (max-width: 35rem /* 560px */) {
-  /* Hide navbar */
-  .navbar {
-    display: none;
+@media (max-width: 37.5rem /* 600px */) {
+  /* Hide navbar/dropdown */
+  .hidden {
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  /* Show dropdown */
+  .open {
+    opacity: 1;
+    visibility: visible;
+
   }
 }

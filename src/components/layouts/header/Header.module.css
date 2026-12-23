@@ -15,7 +15,11 @@
   flex: 1;
   display: flex;
   align-items: center;
-  gap: var(--space-8, 0.5rem);
+  gap: clamp(
+    var(--space-4, 0.25rem),
+    -0.083rem + 1.667vw,
+    var(--space-8, 0.5rem)
+  );
 }
 
 .logo {
@@ -42,7 +46,7 @@
 }
 
 /* Mobile styles */
-@media (max-width: 35rem /* 560px */) {
+@media (max-width: 37.5rem /* 600px */) {
   .titleContainer {
     flex: 2;
   }

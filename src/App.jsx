@@ -1,19 +1,25 @@
 /* -------------------------- Styles ------------------------------ */
 // import styles from './App.module.css'
 /* --------------------------- Hooks ------------------------------ */
-// import { useState, useRef } from 'react'
-
+import { useState, useRef } from 'react'
+/* -------------------------- Context ----------------------------- */
+import { MenuContext } from './contexts/menu/MenuContext'
 /* ------------------------- Components --------------------------- */
 import { Outlet } from 'react-router'
 import Header from './components/layouts/header/Header'
 // import Footer from './components/layouts/footer/Footer'
 
 function App() {
+  // State
+  const [isMenuOpen, setIsMenuOpen] = useState(false)
+  // Refs
+  const navbarRef = useRef(null)
   return (
     <>
-      <div >
-        <Header />
-        {/* <h1>Messaging App</h1> */}
+      <div>
+        <MenuContext value={{ navbarRef, isMenuOpen, setIsMenuOpen }}>
+          <Header />
+        </MenuContext>
 
         <Outlet />
 

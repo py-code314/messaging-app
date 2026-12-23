@@ -3,21 +3,48 @@ import styles from './Navbar.module.css'
 /* -------------------------- Icons ------------------------------ */
 import rightArrowIcon from '../../../assets/icons/icon-right-arrow.svg'
 import menuIcon from '../../../assets/icons/icon-menu.svg'
+/* ------------------------- Hooks -------------------------------- */
+import { useCallback, useContext } from 'react'
+/* ------------------------ Context ------------------------------- */
+import { MenuContext } from '../../../contexts/menu/MenuContext'
 /* ------------------------ Components ---------------------------- */
 import { Link } from 'react-router'
 import Button from '../../core/button/Button'
 
 const Navbar = () => {
+  // Context
+  const { navbarRef, isMenuOpen, setIsMenuOpen } = useContext(MenuContext)
+
+  // Open and close menu on button click and press of 'Enter' and 'Space bar' buttons
+  const handleClick = useCallback(() => {
+    setIsMenuOpen((prev) => !prev) // Toggle state
+  }, [setIsMenuOpen])
+
+  // Close menu on pressing 'Esc' button
+  const handleKeyDown = useCallback(
+    (e) => {
+      if (e.key === 'Escape' && isMenuOpen) {
+        setIsMenuOpen(false)
+      }
+    },
+    [setIsMenuOpen, isMenuOpen]
+  )
   return (
     <>
-      <div className={styles.navbarContainer}>
+      {/* No need for 'onKeyDown' event handler to open menu because
+       browser fires 'click' event when 'Enter' or 'Space bar' buttons
+       are pressed while 'toggle menu' button is focused. 
+       Also, no need to check for 'e.key' as browser generates
+       'click' event only for those two keys */}
+
+      {/* Add 'onKeyDown' for 'Esc' key as pressing it doesn't fire 'click' event  */}
+      <div ref={navbarRef} className={styles.navbarContainer}>
         <Button
           className="menuToggleBtn"
-          // onClick={handleClick}
-          // onKeyDown={handleKeyDown}
+          onClick={handleClick}
+          onKeyDown={handleKeyDown}
           ariaLabel="Main navigation menu"
-          // ariaExpanded={isMenuOpen}
-        >
+          ariaExpanded={isMenuOpen}>
           <img
             className={styles.menuIcon}
             src={menuIcon}
@@ -27,8 +54,10 @@ const Navbar = () => {
             aria-hidden="true"
           />
         </Button>
-        {/* <div className={styles.test}></div> */}
-        <nav className={styles.navbar}>
+
+        {/* Add 'open' class when the 'toggle menu' button is clicked */}
+        <nav
+          className={`${styles.navbar}  ${isMenuOpen ? styles.open : styles.hidden}`}>
           {/* Nav links */}
           <ul className={styles.navList}>
             {/* Inactive links  */}
