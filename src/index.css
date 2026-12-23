@@ -227,6 +227,8 @@ a {
   --clr-white: #fff;
   --clr-black: #000;
   --clr-accent-1: #6d60e4;
+  --clr-accent-2: #FECE1C;
+ 
 
   /* Border
   ========== */
@@ -258,7 +260,6 @@ a {
 #root {
   min-height: 100svh;
   font-family: var(--ff-primary);
-  font-size: 18px;
 
   display: flex;
   flex-direction: column;

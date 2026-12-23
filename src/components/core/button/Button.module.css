@@ -10,3 +10,24 @@
   cursor: not-allowed;
   opacity: 0.5;
 }
+
+/* Hide menu button in desktop mode */
+.menuToggleBtn {
+  display: none;
+}
+
+/* Mobile styles */
+@media (max-width: 35rem /* 560px */) {
+  /* Show menu button */
+  .menuToggleBtn {
+    margin-left: auto;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    /* Accessible minimum button size is 42px  */
+    width: var(--space-42, 2.625rem);
+    height: var(--space-42, 2.625rem);
+  }
+}

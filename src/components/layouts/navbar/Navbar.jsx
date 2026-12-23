@@ -22,11 +22,12 @@ const Navbar = () => {
             className={styles.menuIcon}
             src={menuIcon}
             alt=""
-            width={25}
-            height={25}
+            width={24}
+            height={24}
             aria-hidden="true"
           />
         </Button>
+        {/* <div className={styles.test}></div> */}
         <nav className={styles.navbar}>
           {/* Nav links */}
           <ul className={styles.navList}>
@@ -37,11 +38,12 @@ const Navbar = () => {
             <li className={styles.navItem}>
               <span className={styles.placeholderLink}>Blog</span>
             </li>
-            <li className={styles.navItem}>
-              <span className={styles.placeholderLink}>How It Works</span>
-            </li>
+
             <li className={styles.navItem}>
               <span className={styles.placeholderLink}>Security</span>
+            </li>
+            <li className={styles.navItem}>
+              <span className={styles.placeholderLink}>Privacy</span>
             </li>
             <li className={`${styles.navItem} ${styles.navLink}`}>
               <Link className={styles.link} to={`/login`}>

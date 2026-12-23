@@ -20,13 +20,13 @@
 
 .logo {
   width: clamp(
-    var(--space-50, 3.125rem),
-    2.946rem + 0.893vw,
+    var(--space-44, 2.75rem),
+    1.417rem + 6.667vw,
     var(--space-60, 3.75rem)
   );
   height: clamp(
-    var(--space-50, 3.125rem),
-    2.946rem + 0.893vw,
+    var(--space-44, 2.75rem),
+    1.417rem + 6.667vw,
     var(--space-60, 3.75rem)
   );
 }
@@ -39,4 +39,11 @@
     var(--fs-40, 2.5rem)
   );
   font-weight: 800;
+}
+
+/* Mobile styles */
+@media (max-width: 35rem /* 560px */) {
+  .titleContainer {
+    flex: 2;
+  }
 }
