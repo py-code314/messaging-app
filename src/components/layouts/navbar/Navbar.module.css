@@ -11,7 +11,8 @@
   flex: 1;
   display: flex;
   align-items: center;
-  gap: clamp(var(--space-16, 1rem), 0.429rem + 2.857vw, var(--space-48, 3rem));
+  /* Gap changes only for desktop widths (600px - 1440px) */
+  gap: clamp(var(--space-16, 1rem), -0.429rem + 3.81vw, var(--space-48, 3rem));
 }
 
 .link,
@@ -33,7 +34,7 @@
   align-items: center;
 
   padding: var(--space-8, 0.5rem) var(--space-18, 1.125rem);
-  box-shadow: inset 0 0 0 0 var(--clr-accent-1);
+  box-shadow: inset 0 0 0 0 var(--clr-accent-1, slateblue);
   border-radius: var(--radius-20, 1.25rem);
 
   /* Animation  */
@@ -44,10 +45,22 @@
 
 .link:hover {
   color: var(--clr-white, white);
-  box-shadow: inset 200px 0 0 0 var(--clr-accent-1);
+  box-shadow: inset 200px 0 0 0 var(--clr-accent-1, slateblue);
 }
 
 .rightArrow {
+  /* Size changes only for mobile widths (320px - 600px) */
+  width: clamp(
+    var(--space-14, 0.875rem),
+    0.768rem + 0.536vw,
+    var(--space-20, 1.25rem)
+  );
+  height: clamp(
+    var(--space-14, 0.875rem),
+    0.768rem + 0.536vw,
+    var(--space-20, 1.25rem)
+  );
+
   transition: all 0.5s ease-in-out;
 }
 
@@ -62,20 +75,56 @@
 /* TODO: Change outline color for login link and menu button */
 
 .menuIcon {
+  /* Size changes only for mobile widths (320px - 600px) */
   width: clamp(
     var(--space-20, 1.25rem),
-    0.917rem + 1.667vw,
+    0.964rem + 1.429vw,
     var(--space-24, 1.5rem)
   );
   height: clamp(
     var(--space-20, 1.25rem),
-    0.917rem + 1.667vw,
+    0.964rem + 1.429vw,
     var(--space-24, 1.5rem)
   );
 }
 
 /* Mobile styles */
 @media (max-width: 37.5rem /* 600px */) {
+  .navbar {
+    /* Placement */
+    position: absolute;
+    right: clamp(
+      var(--space-34, 2.25rem),
+      1.994rem + 1.282vw,
+      var(--space-46, 2.875rem)
+    );
+    top: clamp(
+      var(--space-56, 3.5rem),
+      2.643rem + 4.286vw,
+      var(--space-68, 4.25rem)
+    );
+
+    width: clamp(
+      var(--space-110, 6.875rem),
+      5.446rem + 7.143vw,
+      var(--space-130, 8.125rem)
+    );
+    padding: clamp(
+      var(--space-8, 0.5rem),
+      0.295rem + 1.026vw,
+      var(--space-16, 1rem)
+    );
+    box-shadow: var(--shadow-1, rgba(0, 0, 0, 0.24) 0px 3px 8px);
+    border-radius: var(--radius-5, 0.3125rem);
+    background-color: var(--clr-accent-2, gold);
+
+    /* Animation */
+    transform: translateY(-20px);
+    transition:
+      opacity 500ms ease-in-out,
+      transform 500ms ease-in-out;
+  }
+
   /* Hide navbar/dropdown */
   .hidden {
     opacity: 0;
@@ -86,6 +135,30 @@
   .open {
     opacity: 1;
     visibility: visible;
+    transform: translateY(0);
+    z-index: 99;
+  }
 
+  .navList {
+    flex-direction: column;
+    gap: 0;
+    font-size: clamp(
+      var(--fs-14, 0.875rem),
+      0.824rem + 0.256vw,
+      var(--fs-16, 1rem)
+    );
+  }
+
+  .navItem:not(:last-child),
+  .link {
+    padding-block: clamp(
+      var(--space-4, 0.25rem),
+      0.147rem + 0.513vw,
+      var(--space-8, 0.5rem)
+    );
+  }
+
+  .navLink {
+    margin: 0;
   }
 }

@@ -15,11 +15,13 @@
   flex: 1;
   display: flex;
   align-items: center;
+  /* Gap changes only for mobile widths (320px - 600px) */
   gap: clamp(
     var(--space-4, 0.25rem),
-    -0.083rem + 1.667vw,
+    -0.036rem + 1.429vw,
     var(--space-8, 0.5rem)
   );
+
 }
 
 .logo {
