@@ -7,8 +7,6 @@ import { useOnClickOutside } from './hooks/useClick'
 import { MenuContext } from './contexts/menu/MenuContext'
 /* ------------------------- Components --------------------------- */
 import { Outlet } from 'react-router'
-import Header from './components/layouts/header/Header'
-// import Footer from './components/layouts/footer/Footer'
 
 function App() {
   // State
@@ -22,12 +20,8 @@ function App() {
     <>
       <div>
         <MenuContext value={{ navbarRef, isMenuOpen, setIsMenuOpen }}>
-          <Header />
+          <Outlet />
         </MenuContext>
-
-        <Outlet />
-
-        {/* <Footer /> */}
       </div>
     </>
   )

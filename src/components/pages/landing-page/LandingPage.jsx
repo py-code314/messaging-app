@@ -1,21 +1,24 @@
 /* ------------------------- Styles ------------------------------- */
 import styles from './LandingPage.module.css'
+/* --------------------------- Hooks ------------------------------ */
+import { useContext } from 'react'
+/* -------------------------- Context ----------------------------- */
+import { MenuContext } from '../../../contexts/menu/MenuContext'
 /* ----------------------- Components ----------------------------- */
-// import Header from '../../components/layouts/header/Header'
+import Header from '../../layouts/header/Header'
 // import Hero from '../../components/sections/hero/Hero'
 // import Footer from '../../components/layouts/footer/Footer'
 
 /* Component to display landing page */
 const LandingPage = () => {
+  const { navbarRef, isMenuOpen, setIsMenuOpen } = useContext(MenuContext)
   return (
     <>
-      {/* <title>Verbo</title> */}
       <div className={styles.landingPage}>
-        {/* <div>Landing page</div> */}
-        {/* <Header /> */}
-        <main className={styles.main}>
-          {/* <Hero /> */}
-        </main>
+        <MenuContext value={{ navbarRef, isMenuOpen, setIsMenuOpen }}>
+          <Header />
+        </MenuContext>
+        {/* <MainLayout /> */}
         {/* <Footer /> */}
       </div>
     </>
