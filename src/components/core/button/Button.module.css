@@ -30,4 +30,8 @@
     width: var(--space-42, 2.625rem);
     height: var(--space-42, 2.625rem);
   }
+
+  .menuToggleBtn:focus-visible {
+    outline-color: var(--clr-accent-1, slateblue);
+  }
 }

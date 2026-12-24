@@ -230,9 +230,9 @@ a {
   --clr-gray-8: #444;
   --clr-white: #fff;
   --clr-black: #000;
-  --clr-accent-1: #6d60e4;
-  --clr-accent-2: #FECE1C;
- 
+  --clr-accent-1: #5f51e1;
+  --clr-accent-2: #fece1c;
+  --clr-bg: #fcf5eb;
 
   /* Border
   ========== */
@@ -264,6 +264,7 @@ a {
 #root {
   min-height: 100svh;
   font-family: var(--ff-primary);
+  background-color: var(--clr-bg, seashell);
 
   display: flex;
   flex-direction: column;

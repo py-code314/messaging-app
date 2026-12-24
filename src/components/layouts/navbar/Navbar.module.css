@@ -48,6 +48,10 @@
   box-shadow: inset 200px 0 0 0 var(--clr-accent-1, slateblue);
 }
 
+.link:focus-visible {
+  outline-color: var(--clr-accent-1, slateblue);
+}
+
 /* Change icon color to white  */
 .link:hover .rightArrow {
   font-weight: 700;
@@ -55,8 +59,6 @@
   filter: brightness(0) saturate(100%) invert(100%) sepia(64%) saturate(2%)
     hue-rotate(306deg) brightness(105%) contrast(101%);
 }
-
-/* TODO: Change outline color for login link and menu button */
 
 .menuIcon {
   /* Size changes only for mobile widths (320px - 600px) */
@@ -69,6 +71,19 @@
     var(--space-20, 1.25rem),
     0.964rem + 1.429vw,
     var(--space-24, 1.5rem)
+  );
+}
+
+.rightArrow {
+  width: clamp(
+    var(--space-14, 0.875rem),
+    0.768rem + 0.536vw,
+    var(--space-20, 1.25rem)
+  );
+  height: clamp(
+    var(--space-14, 0.875rem),
+    0.768rem + 0.536vw,
+    var(--space-20, 1.25rem)
   );
 }
 
@@ -144,19 +159,5 @@
 
   .navLink {
     margin: 0;
-  }
-
-  .rightArrow {
-    /* Size changes only for mobile widths (320px - 600px) */
-    width: clamp(
-      var(--space-14, 0.875rem),
-      0.768rem + 0.536vw,
-      var(--space-20, 1.25rem)
-    );
-    height: clamp(
-      var(--space-14, 0.875rem),
-      0.768rem + 0.536vw,
-      var(--space-20, 1.25rem)
-    );
   }
 }
