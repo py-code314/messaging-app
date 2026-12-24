@@ -1,0 +1,13 @@
+.landingPage {
+  max-width: var(--space-1200, 75rem);
+  margin: auto;
+  padding: 0 clamp(
+    var(--space-16, 1rem),
+    0.714rem + 1.429vw,
+    var(--space-32, 2rem)
+  );
+  min-height: 100svh;
+
+  display: flex;
+  flex-direction: column;
+}

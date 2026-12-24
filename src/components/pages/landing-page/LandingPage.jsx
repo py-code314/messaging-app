@@ -6,6 +6,7 @@ import { useContext } from 'react'
 import { MenuContext } from '../../../contexts/menu/MenuContext'
 /* ----------------------- Components ----------------------------- */
 import Header from '../../layouts/header/Header'
+import MainLayout from '../../layouts/main/MainLayout'
 // import Hero from '../../components/sections/hero/Hero'
 // import Footer from '../../components/layouts/footer/Footer'
 
@@ -18,7 +19,7 @@ const LandingPage = () => {
         <MenuContext value={{ navbarRef, isMenuOpen, setIsMenuOpen }}>
           <Header />
         </MenuContext>
-        {/* <MainLayout /> */}
+        <MainLayout />
         {/* <Footer /> */}
       </div>
     </>
