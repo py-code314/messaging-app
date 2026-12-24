@@ -48,22 +48,6 @@
   box-shadow: inset 200px 0 0 0 var(--clr-accent-1, slateblue);
 }
 
-.rightArrow {
-  /* Size changes only for mobile widths (320px - 600px) */
-  width: clamp(
-    var(--space-14, 0.875rem),
-    0.768rem + 0.536vw,
-    var(--space-20, 1.25rem)
-  );
-  height: clamp(
-    var(--space-14, 0.875rem),
-    0.768rem + 0.536vw,
-    var(--space-20, 1.25rem)
-  );
-
-  transition: all 0.5s ease-in-out;
-}
-
 /* Change icon color to white  */
 .link:hover .rightArrow {
   font-weight: 700;
@@ -160,5 +144,19 @@
 
   .navLink {
     margin: 0;
+  }
+
+  .rightArrow {
+    /* Size changes only for mobile widths (320px - 600px) */
+    width: clamp(
+      var(--space-14, 0.875rem),
+      0.768rem + 0.536vw,
+      var(--space-20, 1.25rem)
+    );
+    height: clamp(
+      var(--space-14, 0.875rem),
+      0.768rem + 0.536vw,
+      var(--space-20, 1.25rem)
+    );
   }
 }
