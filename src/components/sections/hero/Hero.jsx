@@ -5,6 +5,7 @@ import styles from './Hero.module.css'
 /* -------------------- Images -------------------- */
 import messagesImg from '../../../assets/images/messages.webp'
 /* -------------------- Components -------------------- */
+import SignupForm from '../../forms/auth/signup/SignupForm'
 
 const Hero = () => {
   return (
@@ -21,7 +22,7 @@ const Hero = () => {
           />
         </div>
 
-        <div className={styles.signup}>Signup form</div>
+        <SignupForm />
       </section>
     </>
   )
