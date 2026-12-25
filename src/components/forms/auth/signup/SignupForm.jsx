@@ -4,7 +4,7 @@ import styles from './SignupForm.module.css'
 // import checkMarkIcon from '../../../../assets/icons/icon-checkmark.svg'
 // import errorIcon from '../../../../assets/icons/icon-error.svg'
 /* ------------------------- Hooks -------------------------------- */
-import { useRef, useEffect } from 'react'
+import { useRef, useEffect, useState, useCallback } from 'react'
 /* ----------------------- Components ----------------------------- */
 import Button from '../../../core/button/Button'
 /* ------------------------ Functions ----------------------------- */
@@ -12,12 +12,91 @@ import Button from '../../../core/button/Button'
 const SignupForm = () => {
   const firstNameInputRef = useRef(null)
 
+  // State variables
+  const defaultSignupFormData = {
+    firstName: '',
+    lastName: '',
+    username: '',
+    email: '',
+    password: '',
+    confirmPassword: '',
+  }
+  const [signupFormData, setSignupFormData] = useState(defaultSignupFormData)
+
   useEffect(() => {
     // Focus first name field after page load
     if (firstNameInputRef.current) {
       firstNameInputRef.current.focus()
     }
   }, [])
+
+  // Handle form fields
+  const handleFirstNameChange = useCallback(
+    (e) => {
+      const firstName = e.target.value
+      setSignupFormData((prevFormData) => ({
+        ...prevFormData,
+        firstName,
+      }))
+    },
+    [setSignupFormData]
+  )
+
+  const handleLastNameChange = useCallback(
+    (e) => {
+      const lastName = e.target.value
+      setSignupFormData((prevFormData) => ({
+        ...prevFormData,
+        lastName,
+      }))
+    },
+    [setSignupFormData]
+  )
+
+  const handleUsernameChange = useCallback(
+    (e) => {
+      const username = e.target.value
+      setSignupFormData((prevFormData) => ({
+        ...prevFormData,
+        username,
+      }))
+    },
+    [setSignupFormData]
+  )
+
+  const handleEmailChange = useCallback(
+    (e) => {
+      const email = e.target.value
+      setSignupFormData((prevFormData) => ({
+        ...prevFormData,
+        email,
+      }))
+    },
+    [setSignupFormData]
+  )
+
+  const handlePasswordChange = useCallback(
+    (e) => {
+      const password = e.target.value
+      setSignupFormData((prevFormData) => ({
+        ...prevFormData,
+        password,
+      }))
+    },
+    [setSignupFormData]
+  )
+
+  const handleConfirmPasswordChange = useCallback(
+    (e) => {
+      const confirmPassword = e.target.value
+      //  const password = signupFormData.password
+      setSignupFormData((prevFormData) => ({
+        ...prevFormData,
+        confirmPassword,
+      }))
+    },
+    [setSignupFormData]
+  )
 
   return (
     <div className={styles.formContainer}>
@@ -41,7 +120,8 @@ const SignupForm = () => {
               placeholder="Michael"
               className={styles.formInput}
               autoComplete="given-name"
-
+              value={signupFormData.firstName}
+              onChange={handleFirstNameChange}
               required
               ref={firstNameInputRef}
             />
@@ -62,6 +142,8 @@ const SignupForm = () => {
               placeholder="Scott"
               className={styles.formInput}
               autoComplete="family-name"
+              value={signupFormData.lastName}
+              onChange={handleLastNameChange}
               required
             />
           </div>
@@ -81,6 +163,8 @@ const SignupForm = () => {
               placeholder="mike"
               className={styles.formInput}
               autoComplete="username"
+              value={signupFormData.username}
+              onChange={handleUsernameChange}
               required
             />
           </div>
@@ -104,6 +188,8 @@ const SignupForm = () => {
               className={styles.formInput}
               autoComplete="email"
               inputMode="email"
+              value={signupFormData.email}
+              onChange={handleEmailChange}
               required
             />
           </div>
@@ -129,6 +215,8 @@ const SignupForm = () => {
               placeholder="#tMz6YjYqm$G234m"
               pattern="^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*]).{8,}$"
               autoComplete="new-password"
+              value={signupFormData.password}
+              onChange={handlePasswordChange}
               required
             />
           </div>
@@ -148,6 +236,8 @@ const SignupForm = () => {
               min={8}
               placeholder="#tMz6YjYqm$G234m"
               autoComplete="new-password"
+              value={signupFormData.confirmPassword}
+              onChange={handleConfirmPasswordChange}
               required
             />
           </div>
