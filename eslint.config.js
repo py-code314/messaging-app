@@ -61,7 +61,9 @@ export default defineConfig([
       // Disallows JSX context provider values from taking values that will cause needless rerenders
       'react/jsx-no-constructed-context-values': 'warn',
       // Disallow .bind() or arrow functions in JSX props
-      'react/jsx-no-bind': 'warn',
+      'react/jsx-no-bind': ['warn', {
+        'ignoreDOMComponents': true
+      }],
       // Enhances readability of code by being more explicit about what props are received by the component
       'react/jsx-props-no-spreading': 'warn',
       // Enforces consistent linebreaks in curly braces

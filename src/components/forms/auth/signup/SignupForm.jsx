@@ -4,7 +4,7 @@ import styles from './SignupForm.module.css'
 // import checkMarkIcon from '../../../../assets/icons/icon-checkmark.svg'
 // import errorIcon from '../../../../assets/icons/icon-error.svg'
 /* ------------------------- Hooks -------------------------------- */
-import { useRef, useEffect, useState, useCallback } from 'react'
+import { useRef, useEffect, useState } from 'react'
 /* ----------------------- Components ----------------------------- */
 import Button from '../../../core/button/Button'
 /* ------------------------ Functions ----------------------------- */
@@ -31,72 +31,54 @@ const SignupForm = () => {
   }, [])
 
   // Handle form fields
-  const handleFirstNameChange = useCallback(
-    (e) => {
-      const firstName = e.target.value
-      setSignupFormData((prevFormData) => ({
-        ...prevFormData,
-        firstName,
-      }))
-    },
-    [setSignupFormData]
-  )
+  const handleFirstNameChange = (e) => {
+    const firstName = e.target.value
+    setSignupFormData((prevFormData) => ({
+      ...prevFormData,
+      firstName,
+    }))
+  }
 
-  const handleLastNameChange = useCallback(
-    (e) => {
-      const lastName = e.target.value
-      setSignupFormData((prevFormData) => ({
-        ...prevFormData,
-        lastName,
-      }))
-    },
-    [setSignupFormData]
-  )
+  const handleLastNameChange = (e) => {
+    const lastName = e.target.value
+    setSignupFormData((prevFormData) => ({
+      ...prevFormData,
+      lastName,
+    }))
+  }
 
-  const handleUsernameChange = useCallback(
-    (e) => {
-      const username = e.target.value
-      setSignupFormData((prevFormData) => ({
-        ...prevFormData,
-        username,
-      }))
-    },
-    [setSignupFormData]
-  )
+  const handleUsernameChange = (e) => {
+    const username = e.target.value
+    setSignupFormData((prevFormData) => ({
+      ...prevFormData,
+      username,
+    }))
+  }
 
-  const handleEmailChange = useCallback(
-    (e) => {
-      const email = e.target.value
-      setSignupFormData((prevFormData) => ({
-        ...prevFormData,
-        email,
-      }))
-    },
-    [setSignupFormData]
-  )
+  const handleEmailChange = (e) => {
+    const email = e.target.value
+    setSignupFormData((prevFormData) => ({
+      ...prevFormData,
+      email,
+    }))
+  }
 
-  const handlePasswordChange = useCallback(
-    (e) => {
-      const password = e.target.value
-      setSignupFormData((prevFormData) => ({
-        ...prevFormData,
-        password,
-      }))
-    },
-    [setSignupFormData]
-  )
+  const handlePasswordChange = (e) => {
+    const password = e.target.value
+    setSignupFormData((prevFormData) => ({
+      ...prevFormData,
+      password,
+    }))
+  }
 
-  const handleConfirmPasswordChange = useCallback(
-    (e) => {
-      const confirmPassword = e.target.value
-      //  const password = signupFormData.password
-      setSignupFormData((prevFormData) => ({
-        ...prevFormData,
-        confirmPassword,
-      }))
-    },
-    [setSignupFormData]
-  )
+  const handleConfirmPasswordChange = (e) => {
+    const confirmPassword = e.target.value
+    //  const password = signupFormData.password
+    setSignupFormData((prevFormData) => ({
+      ...prevFormData,
+      confirmPassword,
+    }))
+  }
 
   return (
     <div className={styles.formContainer}>
