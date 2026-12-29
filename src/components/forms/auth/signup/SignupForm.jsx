@@ -1,13 +1,21 @@
 /* ------------------------- Styles ------------------------------- */
 import styles from './SignupForm.module.css'
 /* ------------------------- Icons -------------------------------- */
-// import checkMarkIcon from '../../../../assets/icons/icon-checkmark.svg'
-// import errorIcon from '../../../../assets/icons/icon-error.svg'
+import checkMarkIcon from '../../../../assets/icons/icon-check-mark.svg'
+import errorIcon from '../../../../assets/icons/icon-error.svg'
 /* ------------------------- Hooks -------------------------------- */
 import { useRef, useEffect, useState } from 'react'
 /* ----------------------- Components ----------------------------- */
 import Button from '../../../core/button/Button'
 /* ------------------------ Functions ----------------------------- */
+import {
+  validateFirstNameInput,
+  validateLastNameInput,
+  validateUsernameInput,
+  validateEmailInput,
+  validatePasswordInput,
+  validateConfirmPasswordInput,
+} from '../../../../utils/auth/signup/index.js'
 
 const SignupForm = () => {
   const firstNameInputRef = useRef(null)
@@ -23,6 +31,26 @@ const SignupForm = () => {
   }
   const [signupFormData, setSignupFormData] = useState(defaultSignupFormData)
 
+  const defaultValidFormData = {
+    firstName: null,
+    lastName: null,
+    username: null,
+    email: null,
+    password: null,
+    confirmPassword: null,
+  }
+  const [validFormData, setValidFormData] = useState(defaultValidFormData)
+
+  const defaultErrorMsgs = {
+    firstName: '',
+    lastName: '',
+    username: '',
+    email: '',
+    password: '',
+    confirmPassword: '',
+  }
+  const [errorMsgs, setErrorMsgs] = useState(defaultErrorMsgs)
+
   useEffect(() => {
     // Focus first name field after page load
     if (firstNameInputRef.current) {
@@ -37,6 +65,8 @@ const SignupForm = () => {
       ...prevFormData,
       firstName,
     }))
+
+    validateFirstNameInput(firstName, setValidFormData, setErrorMsgs)
   }
 
   const handleLastNameChange = (e) => {
@@ -45,6 +75,8 @@ const SignupForm = () => {
       ...prevFormData,
       lastName,
     }))
+
+    validateLastNameInput(lastName, setValidFormData, setErrorMsgs)
   }
 
   const handleUsernameChange = (e) => {
@@ -53,6 +85,8 @@ const SignupForm = () => {
       ...prevFormData,
       username,
     }))
+
+    validateUsernameInput(username, setValidFormData, setErrorMsgs)
   }
 
   const handleEmailChange = (e) => {
@@ -61,6 +95,8 @@ const SignupForm = () => {
       ...prevFormData,
       email,
     }))
+
+    validateEmailInput(email, setValidFormData, setErrorMsgs)
   }
 
   const handlePasswordChange = (e) => {
@@ -69,15 +105,24 @@ const SignupForm = () => {
       ...prevFormData,
       password,
     }))
+
+    validatePasswordInput(password, setValidFormData, setErrorMsgs)
   }
 
   const handleConfirmPasswordChange = (e) => {
     const confirmPassword = e.target.value
-    //  const password = signupFormData.password
+    const password = signupFormData.password
     setSignupFormData((prevFormData) => ({
       ...prevFormData,
       confirmPassword,
     }))
+
+    validateConfirmPasswordInput(
+      confirmPassword,
+      setValidFormData,
+      setErrorMsgs,
+      password
+    )
   }
 
   return (
@@ -107,7 +152,32 @@ const SignupForm = () => {
               required
               ref={firstNameInputRef}
             />
+            {validFormData.firstName && (
+              <img
+                className={styles.checkmark}
+                aria-hidden="true"
+                src={checkMarkIcon}
+                alt=""
+                width={25}
+                height={25}
+              />
+            )}
           </div>
+          {validFormData.firstName === false && (
+            <div className={styles.formError}>
+              <img
+                className={styles.errorIcon}
+                aria-hidden="true"
+                src={errorIcon}
+                alt=""
+                width={16}
+                height={16}
+              />
+              <p className={styles.formErrorMsg} aria-live="polite">
+                {errorMsgs.firstName}
+              </p>
+            </div>
+          )}
         </div>
 
         {/* Last name  */}
@@ -128,10 +198,35 @@ const SignupForm = () => {
               onChange={handleLastNameChange}
               required
             />
+            {validFormData.lastName && (
+              <img
+                className={styles.checkmark}
+                aria-hidden="true"
+                src={checkMarkIcon}
+                alt=""
+                width={25}
+                height={25}
+              />
+            )}
           </div>
+          {validFormData.lastName === false && (
+            <div className={styles.formError}>
+              <img
+                className={styles.errorIcon}
+                aria-hidden="true"
+                src={errorIcon}
+                alt=""
+                width={16}
+                height={16}
+              />
+              <p className={styles.formErrorMsg} aria-live="polite">
+                {errorMsgs.lastName}
+              </p>
+            </div>
+          )}
         </div>
 
-        {/* User name  */}
+        {/* Username  */}
         <div className={styles.formControl}>
           <label htmlFor="username" className={styles.formLabel}>
             Username <span>*</span>
@@ -149,7 +244,32 @@ const SignupForm = () => {
               onChange={handleUsernameChange}
               required
             />
+            {validFormData.username && (
+              <img
+                className={styles.checkmark}
+                aria-hidden="true"
+                src={checkMarkIcon}
+                alt=""
+                width={25}
+                height={25}
+              />
+            )}
           </div>
+          {validFormData.username === false && (
+            <div className={styles.formError}>
+              <img
+                className={styles.errorIcon}
+                aria-hidden="true"
+                src={errorIcon}
+                alt=""
+                width={16}
+                height={16}
+              />
+              <p className={styles.formErrorMsg} aria-live="polite">
+                {errorMsgs.username}
+              </p>
+            </div>
+          )}
         </div>
 
         {/* Email input */}
@@ -174,7 +294,32 @@ const SignupForm = () => {
               onChange={handleEmailChange}
               required
             />
+            {validFormData.email && (
+              <img
+                className={styles.checkmark}
+                aria-hidden="true"
+                src={checkMarkIcon}
+                alt=""
+                width={25}
+                height={25}
+              />
+            )}
           </div>
+          {validFormData.email === false && (
+            <div className={styles.formError}>
+              <img
+                className={styles.errorIcon}
+                aria-hidden="true"
+                src={errorIcon}
+                alt=""
+                width={16}
+                height={16}
+              />
+              <p className={styles.formErrorMsg} aria-live="polite">
+                {errorMsgs.email}
+              </p>
+            </div>
+          )}
         </div>
 
         {/* Password */}
@@ -201,7 +346,32 @@ const SignupForm = () => {
               onChange={handlePasswordChange}
               required
             />
+            {validFormData.password && (
+              <img
+                className={styles.checkmark}
+                aria-hidden="true"
+                src={checkMarkIcon}
+                alt=""
+                width={25}
+                height={25}
+              />
+            )}
           </div>
+          {validFormData.password === false && (
+            <div className={styles.formError}>
+              <img
+                className={styles.errorIcon}
+                aria-hidden="true"
+                src={errorIcon}
+                alt=""
+                width={16}
+                height={16}
+              />
+              <p className={styles.formErrorMsg} aria-live="polite">
+                {errorMsgs.password}
+              </p>
+            </div>
+          )}
         </div>
 
         {/* Confirm password */}
@@ -222,7 +392,32 @@ const SignupForm = () => {
               onChange={handleConfirmPasswordChange}
               required
             />
+            {validFormData.confirmPassword && (
+              <img
+                className={styles.checkmark}
+                aria-hidden="true"
+                src={checkMarkIcon}
+                alt=""
+                width={25}
+                height={25}
+              />
+            )}
           </div>
+          {validFormData.confirmPassword === false && (
+            <div className={styles.formError}>
+              <img
+                className={styles.errorIcon}
+                aria-hidden="true"
+                src={errorIcon}
+                alt=""
+                width={16}
+                height={16}
+              />
+              <p className={styles.formErrorMsg} aria-live="polite">
+                {errorMsgs.confirmPassword}
+              </p>
+            </div>
+          )}
         </div>
 
         {/* Sign up button */}

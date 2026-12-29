@@ -21,8 +21,10 @@ const Hero = () => {
             height={600}
           />
         </div>
-
+        <div>Signup wrapper
+          {/* // TODO: Add * all fields are required  */}
         <SignupForm />
+        </div>
       </section>
     </>
   )
