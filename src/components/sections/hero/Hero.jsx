@@ -5,7 +5,7 @@ import styles from './Hero.module.css'
 /* -------------------- Images -------------------- */
 import messagesImg from '../../../assets/images/messages.webp'
 /* -------------------- Components -------------------- */
-import SignupForm from '../../forms/auth/signup/SignupForm'
+import SignupPanel from '../signup/SignupPanel'
 
 const Hero = () => {
   return (
@@ -21,10 +21,8 @@ const Hero = () => {
             height={600}
           />
         </div>
-        <div>Signup wrapper
-          {/* // TODO: Add * all fields are required  */}
-        <SignupForm />
-        </div>
+
+        <SignupPanel />
       </section>
     </>
   )

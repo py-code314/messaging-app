@@ -127,6 +127,7 @@ const SignupForm = () => {
 
   return (
     <div className={styles.formContainer}>
+      {/* // TODO: Add '* All fields are required.'  */}
       {/* Sign-up form */}
       <form
         className={styles.form}
@@ -140,6 +141,7 @@ const SignupForm = () => {
           </label>
 
           <div className={styles.formValid}>
+            {/* // TODO: Add 'aria-required="true"' */}
             <input
               type="text"
               name="firstName"
