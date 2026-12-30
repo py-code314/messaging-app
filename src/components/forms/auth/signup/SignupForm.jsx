@@ -127,7 +127,10 @@ const SignupForm = () => {
 
   return (
     <div className={styles.formContainer}>
-      {/* // TODO: Add '* All fields are required.'  */}
+      <p className={styles.instructions}>
+        <span className={styles.asterisk}>*</span> All fields are required
+      </p>
+      
       {/* Sign-up form */}
       <form
         className={styles.form}
@@ -137,7 +140,7 @@ const SignupForm = () => {
         {/* First name */}
         <div className={styles.formControl}>
           <label htmlFor="firstName" className={styles.formLabel}>
-            First Name <span>*</span>
+            First Name <span className={styles.asterisk}>*</span>
           </label>
 
           <div className={styles.formValid}>
@@ -185,7 +188,7 @@ const SignupForm = () => {
         {/* Last name  */}
         <div className={styles.formControl}>
           <label htmlFor="lastName" className={styles.formLabel}>
-            Last Name <span>*</span>
+            Last Name <span className={styles.asterisk}>*</span>
           </label>
 
           <div className={styles.formValid}>
@@ -231,7 +234,7 @@ const SignupForm = () => {
         {/* Username  */}
         <div className={styles.formControl}>
           <label htmlFor="username" className={styles.formLabel}>
-            Username <span>*</span>
+            Username <span className={styles.asterisk}>*</span>
           </label>
 
           <div className={styles.formValid}>
@@ -277,7 +280,7 @@ const SignupForm = () => {
         {/* Email input */}
         <div className={styles.formControl}>
           <label htmlFor="email" className={styles.formLabel}>
-            Email <span>*</span>
+            Email <span className={styles.asterisk}>*</span>
           </label>
           <p className={styles.formHint} id="email-hint">
             Eg. michael.scott@example.com
@@ -327,7 +330,7 @@ const SignupForm = () => {
         {/* Password */}
         <div className={styles.formControl}>
           <label className={styles.formLabel} htmlFor="password">
-            Password <span>*</span>
+            Password <span className={styles.asterisk}>*</span>
           </label>
           <p className={styles.formHint}>
             Minimum 8 characters with at least one lowercase (a - z) and one
@@ -379,7 +382,7 @@ const SignupForm = () => {
         {/* Confirm password */}
         <div className={styles.formControl}>
           <label className={styles.formLabel} htmlFor="confirmPassword">
-            Confirm Password <span>*</span>
+            Confirm Password <span className={styles.asterisk}>*</span>
           </label>
           <div className={styles.formValid}>
             <input
