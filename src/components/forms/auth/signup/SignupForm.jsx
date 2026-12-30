@@ -130,7 +130,7 @@ const SignupForm = () => {
       <p className={styles.instructions}>
         <span className={styles.asterisk}>*</span> All fields are required
       </p>
-      
+
       {/* Sign-up form */}
       <form
         className={styles.form}
@@ -144,7 +144,6 @@ const SignupForm = () => {
           </label>
 
           <div className={styles.formValid}>
-            {/* // TODO: Add 'aria-required="true"' */}
             <input
               type="text"
               name="firstName"

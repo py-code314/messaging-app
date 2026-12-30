@@ -31,6 +31,11 @@
   font-size: clamp(var(--space-16, 1rem), 0.964rem + 0.179vw, var(--space-18, 1.125rem));
 }
 
+.signupBtn:focus-visible {
+  outline-color: var(--clr-error, crimson);
+  outline-offset: var(--space-2, 0.125rem);
+}
+
 /* Mobile styles */
 @media (max-width: 37.5rem /* 600px */) {
   /* Show menu button */

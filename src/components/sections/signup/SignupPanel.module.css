@@ -59,6 +59,11 @@
   font-weight: 600;
 }
 
+.linkLogin:focus-visible {
+  outline-color: var(--clr-accent-1, slateblue);
+  outline-offset: var(--space-2, 0.125rem);
+}
+
 .textTerms {
   font-size: clamp(
     var(--space-12, 0.75rem),
