@@ -1,0 +1,71 @@
+.signupContainer {
+  display: grid;
+  gap: var(--space-12, 0.75rem);
+  justify-items: center;
+
+  width: 50%;
+  padding: var(--space-16, 1rem)
+    clamp(var(--space-8, 0.5rem), 0.214rem + 1.429vw, var(--space-24, 1.5rem));
+}
+
+.headingContainer {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+}
+
+.heading {
+  font-size: clamp(
+    var(--space-24, 1.5rem),
+    1.357rem + 0.714vw,
+    var(--space-32, 2rem)
+  );
+}
+
+.formContainer {
+  display: grid;
+  justify-items: center;
+}
+
+.textLogin {
+  padding-block-start: var(--space-16, 1rem);
+}
+
+.linkLogin {
+  font-size: clamp(
+    var(--space-16, 1rem),
+    0.964rem + 0.179vw,
+    var(--space-18, 1.125rem)
+  );
+  text-decoration: underline;
+}
+
+.linkLogin:hover {
+  color: var(--clr-accent-1, slateblue);
+  font-weight: 600;
+}
+
+.textTerms {
+  font-size: var(--space-14, 0.875rem);
+}
+
+.terms {
+  text-decoration: underline;
+}
+
+/* Mobile styles */
+@media (max-width: 56rem /* 896px */) {
+  .signupContainer {
+    width: 100%;
+  }
+}
+
+@media (max-width: 27rem /* 432px */) {
+  .textTerms {
+    text-align: center;
+  }
+
+  .terms {
+    display: block;
+  }
+}
