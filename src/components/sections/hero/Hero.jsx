@@ -4,6 +4,7 @@ import styles from './Hero.module.css'
 
 /* -------------------- Images -------------------- */
 import messagesImg from '../../../assets/images/messages.webp'
+
 /* -------------------- Components -------------------- */
 import SignupPanel from '../signup/SignupPanel'
 
@@ -16,7 +17,7 @@ const Hero = () => {
           <img
             className={styles.messagesImg}
             src={messagesImg}
-            alt="A woman using her smart phone at home office."
+            alt="Woman using a smartphone with chat icons in the background."
             width={560}
             height={600}
           />

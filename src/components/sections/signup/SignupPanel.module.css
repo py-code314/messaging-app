@@ -22,6 +22,14 @@
   );
 }
 
+.pitch {
+  font-size: clamp(
+    var(--space-14, 0.875rem),
+    0.839rem + 0.179vw,
+    var(--space-16, 1rem)
+  );
+}
+
 .formContainer {
   display: grid;
   justify-items: center;
@@ -29,6 +37,12 @@
 
 .textLogin {
   padding-block-start: var(--space-16, 1rem);
+
+  font-size: clamp(
+    var(--space-14, 0.875rem),
+    0.839rem + 0.179vw,
+    var(--space-16, 1rem)
+  );
 }
 
 .linkLogin {
@@ -46,7 +60,11 @@
 }
 
 .textTerms {
-  font-size: var(--space-14, 0.875rem);
+  font-size: clamp(
+    var(--space-12, 0.75rem),
+    0.714rem + 0.179vw,
+    var(--space-14, 0.875rem)
+  );
 }
 
 .terms {

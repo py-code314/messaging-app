@@ -20,7 +20,7 @@
   composes: btn;
 
   background-color: var(--clr-accent-1, slateblue);
-  padding: var(--space-12, 0.75rem) var(--space-16, 1rem);
+  padding: clamp(var(--space-10, 0.625rem), 0.589rem + 0.179vw, var(--space-12, 0.75rem)) var(--space-16, 1rem);
   border-radius: var(--radius-5, 0.3125rem);
   width: 90%;
   margin-block-start: var(--space-16, 1rem);
@@ -28,6 +28,7 @@
   letter-spacing: 0.05em;
   color: var(--clr-white, white);
   font-weight: 600;
+  font-size: clamp(var(--space-16, 1rem), 0.964rem + 0.179vw, var(--space-18, 1.125rem));
 }
 
 /* Mobile styles */
