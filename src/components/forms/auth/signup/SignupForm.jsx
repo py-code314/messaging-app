@@ -5,6 +5,7 @@ import checkMarkIcon from '../../../../assets/icons/icon-check-mark.svg'
 import errorIcon from '../../../../assets/icons/icon-error.svg'
 /* ------------------------- Hooks -------------------------------- */
 import { useRef, useEffect, useState } from 'react'
+// import { useNavigate } from 'react-router'
 /* ----------------------- Components ----------------------------- */
 import Button from '../../../core/button/Button'
 /* ------------------------ Functions ----------------------------- */
@@ -15,10 +16,21 @@ import {
   validateEmailInput,
   validatePasswordInput,
   validateConfirmPasswordInput,
+  validateForm,
+  displayServerValidationErrors,
 } from '../../../../utils/auth/signup/index.js'
+/* ------------------------ Errors ----------------------------- */
+import { ERROR_MESSAGES } from '../../../../errors/errorMessages.js'
 
 const SignupForm = () => {
+  // Refs
   const firstNameInputRef = useRef(null)
+
+  // const navigate = useNavigate()
+
+  // Configure API
+  const baseURL = import.meta.env.VITE_REACT_APP_API_URL
+  const signupEndpoint = `${baseURL}/signup`
 
   // State variables
   const defaultSignupFormData = {
@@ -50,6 +62,8 @@ const SignupForm = () => {
     confirmPassword: '',
   }
   const [errorMsgs, setErrorMsgs] = useState(defaultErrorMsgs)
+
+  const [signupErrorMsg, setSignupErrorMsg] = useState('')
 
   useEffect(() => {
     // Focus first name field after page load
@@ -125,18 +139,87 @@ const SignupForm = () => {
     )
   }
 
+  const handleFormSubmit = async (e) => {
+    e.preventDefault()
+    setSignupErrorMsg('')
+
+    // Check for empty form fields
+    // const isValid = true
+    const isValid = validateForm(signupFormData, setValidFormData, setErrorMsgs)
+
+    if (!isValid) return
+
+    try {
+      const response = await fetch(signupEndpoint, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(signupFormData),
+      })
+
+      const data = await response.json()
+
+      if (!response.ok) {
+        if (Array.isArray(data?.errors) && data.errors.length > 0) {
+          // Display form errors under respective form fields
+          displayServerValidationErrors(
+            data.errors,
+            setValidFormData,
+            setErrorMsgs
+          )
+        } else {
+          // Backend error message
+          const backendMsg = data?.errorCode
+
+          // Change technical backend error message into user friendly error message
+          const errorMsg =
+            ERROR_MESSAGES[backendMsg] ||
+            'An unexpected error occurred. Please try again.'
+
+          setSignupErrorMsg(errorMsg)
+        }
+
+        return
+      }
+
+      // Close modal if score is successfully submitted
+      if (data.success) {
+        // Reset state
+        setSignupFormData(defaultSignupFormData)
+        setValidFormData(defaultValidFormData)
+        setErrorMsgs(defaultErrorMsgs)
+
+        // Navigate to login page and show success message
+        // navigate('/login', {
+        //   replace: true,
+        //   state: {
+        //     message: '✅ Signup successful! Please log in to continue.',
+        //   },
+        // })
+      }
+    } catch (err) {
+      console.error('System or Network Error:', err)
+
+      setSignupErrorMsg('Something went wrong. Please try again.')
+    }
+  }
+
   return (
     <div className={styles.formContainer}>
       <p className={styles.instructions}>
         <span className={styles.asterisk}>*</span> All fields are required
       </p>
 
+      {/* Display server and network errors  */}
+      {signupErrorMsg && (
+        <p className={styles.signupError} aria-live="polite" >
+          {signupErrorMsg}
+        </p>
+      )}
+
       {/* Sign-up form */}
-      <form
-        className={styles.form}
-        noValidate
-        // onSubmit={handleFormSubmit}
-      >
+      <form className={styles.form} noValidate onSubmit={handleFormSubmit}>
         {/* First name */}
         <div className={styles.formControl}>
           <label htmlFor="firstName" className={styles.formLabel}>
